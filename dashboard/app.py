@@ -98,7 +98,7 @@ def plot(fig):
         hoverlabel=dict(namelength=-1),
         paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)"
     )
-    st.plotly_chart(fig, use_container_width=True, theme="streamlit", config={"displaylogo": False})
+    st.plotly_chart(fig, width="stretch", theme="streamlit", config={"displaylogo": False})
 
 
 def history_lines(frame, columns, title, ylabel, colors):
@@ -158,7 +158,7 @@ if page == "Overview":
     condition_chart(latest, "vegetation_condition", "Latest condition counts — observed regions")
     st.subheader("Regional monitoring priorities")
     if "Joint_Monitoring_Priority" in regions:
-        st.dataframe(regions["Joint_Monitoring_Priority"].value_counts(dropna=False).rename("Regions"), use_container_width=True)
+        st.dataframe(regions["Joint_Monitoring_Priority"].value_counts(dropna=False).rename("Regions"), width="stretch")
 
 elif page == "Vegetation health":
     st.subheader(f"Vegetation history — {names[code]}")
@@ -200,7 +200,7 @@ elif page == "Land degradation":
         plot(px.bar(ranked,x="Mean_Erosion",y="Region_Name",orientation="h",title="Top 20 eligible erosion regions"))
     show = [k for k in ["Region_Name","PCODE","Rainfall_Adjusted_Decadal_Trend","FDR_Adjusted_P","Decline_Robustness_Pct","Stress_Frequency_Pct","Mean_Erosion","Raster_Coverage_Pct","Monitoring_Priority","Joint_Monitoring_Priority"] if k in regions]
     st.subheader(f"Selected region — {names[code]}")
-    st.dataframe(regions.loc[regions.PCODE.eq(code),show], use_container_width=True, hide_index=True)
+    st.dataframe(regions.loc[regions.PCODE.eq(code),show], width="stretch", hide_index=True)
     download(regions[show],"regional_degradation_assessment.csv")
 
 elif page == "Predictive analytics":
@@ -221,16 +221,16 @@ elif page == "Predictive analytics":
     condition_chart(f,"Forecast_Condition","Forecast condition counts")
     show=["Region_Name","Forecast_Date","Forecast_Model","Forecast_NDVI","Historical_NDVI","Forecast_Anomaly_Pct","Forecast_Condition","Forecast_Lower","Forecast_Upper"]
     st.subheader("Forecast stress watchlist")
-    st.dataframe(f.loc[f.Forecast_Condition.isin(ORDER[:3]),show].sort_values("Forecast_Anomaly_Pct"),use_container_width=True,hide_index=True)
+    st.dataframe(f.loc[f.Forecast_Condition.isin(ORDER[:3]),show].sort_values("Forecast_Anomaly_Pct"),width="stretch",hide_index=True)
     st.subheader(f"Forecast — {names[code]}")
-    st.dataframe(f.loc[f.PCODE.eq(code),show],use_container_width=True,hide_index=True)
+    st.dataframe(f.loc[f.PCODE.eq(code),show],width="stretch",hide_index=True)
     st.caption("Lower and upper values use historical regional 5th/95th percentile residuals; they are not guaranteed 90% prediction intervals.")
     st.subheader("Historical test performance")
-    st.dataframe(metrics[metrics.Horizon.eq(h)],hide_index=True,use_container_width=True)
+    st.dataframe(metrics[metrics.Horizon.eq(h)],hide_index=True,width="stretch")
     plot(px.bar(validation[validation.Horizon.eq(h)].sort_values("MAE"),x="Model",y="MAE",title="Validation MAE — lower is better"))
     sample=predictions[(predictions.PCODE.eq(code)) & predictions.Horizon.eq(h)].sort_values("Target_Date")
     history_lines(sample.rename(columns={"date":"Origin_Date", "Target_Date":"date"}), {"Target_NDVI":"Observed NDVI", "Predicted_NDVI":"Predicted NDVI"}, f"Historical test predictions — {names[code]}", "NDVI", ["#38BFA0", "#F59E0B"])
-    st.dataframe(performance[(performance.PCODE.eq(code)) & performance.Horizon.eq(h)],hide_index=True,use_container_width=True)
+    st.dataframe(performance[(performance.PCODE.eq(code)) & performance.Horizon.eq(h)],hide_index=True,width="stretch")
     download(f,"regional_ndvi_forecasts.csv")
 
 else:
@@ -245,4 +245,4 @@ else:
 - **Uncertainty:** historical residual bands, possible retrospective NDVI smoothing/revision, no verified live publication-time backtest.
 - **Coverage:** grey denotes missing observations/forecasts or inadequate erosion coverage, not healthy vegetation. Monitoring priorities are research screening categories, not confirmed degradation diagnoses.
     """)
-    st.dataframe(pd.DataFrame({"Input":[str(p.relative_to(ROOT)) for p in required.values()]}),hide_index=True,use_container_width=True)
+    st.dataframe(pd.DataFrame({"Input":[str(p.relative_to(ROOT)) for p in required.values()]}),hide_index=True,width="stretch")

@@ -26,3 +26,59 @@ data/processed/*
 # Operating system files
 .DS_Store
 Thumbs.db
+
+
+# Python environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Source datasets
+data/raw/
+data/external/
+data/boundaries/
+
+# Large raster files
+*.tif
+*.tiff
+
+# Generated interactive maps
+outputs/maps/*.html
+
+# Exported notebooks
+notebooks/*.html
+
+# Trained models
+*.joblib
+*.pkl
+
+# Environment variables
+.env
+.env.*
+# External datasets
+data/external/
+data/raw/
+data/boundaries/
+
+# Raster files
+*.tif
+*.tiff
+
+# Streamlit agent skills
+.agents/skills/
+.claude/skills/
+
+# Generated interactive maps
+outputs/maps/*.html
+
+# Python environment
+.venv/
+venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Trained models
+*.joblib
+*.pkl
